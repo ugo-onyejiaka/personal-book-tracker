@@ -1,0 +1,80 @@
+cat > public/add-book.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book - Book Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">📚 Book Tracker</a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm">Home</a>
+                <a href="/add-book" class="btn btn-outline-light btn-sm">Add Book</a>
+                <a href="/about" class="btn btn-outline-light btn-sm">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Add a Book</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Add Book Manually</h3>
+                        <form id="addBookForm">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Book Title *</label>
+                                <input type="text" class="form-control" id="title" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="author" class="form-label">Author</label>
+                                <input type="text" class="form-control" id="author">
+                            </div>
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Reading Status</label>
+                                <select class="form-select" id="status">
+                                    <option value="Want to Read">Want to Read</option>
+                                    <option value="Reading">Currently Reading</option>
+                                    <option value="Finished">Finished</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cover_url" class="form-label">Book Cover URL (optional)</label>
+                                <input type="text" class="form-control" id="cover_url" 
+                                       placeholder="https://example.com/book-cover.jpg">
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Add to My Books</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Search Online Books</h3>
+                        <div class="input-group mb-3">
+                            <input type="text" id="searchInput" class="form-control" 
+                                   placeholder="Enter book title or author">
+                            <button class="btn btn-primary" onclick="searchBooks()">Search</button>
+                        </div>
+                        <div id="searchResults">
+                            <p class="text-muted">Search for books online. Results will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/add-book.js"></script>
+</body>
+</html>
+EOF
