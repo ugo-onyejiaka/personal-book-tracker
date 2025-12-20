@@ -7,7 +7,7 @@ const { createClient } = require('@supabase/supabase-js');
 const app = express();
 app.use(express.json());
 
-// Serve static files
+// Serve static files from /public
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Supabase client
@@ -29,14 +29,16 @@ app.get('/', (req, res) => {
 });
 
 app.get('/about', (req, res) => {
+  console.log('About page requested');
   res.sendFile(path.join(__dirname, '..', 'public', 'about.html'));
 });
 
 app.get('/add-book', (req, res) => {
+  console.log('Add book page requested');
   res.sendFile(path.join(__dirname, '..', 'public', 'add-book.html'));
 });
 
-// GET all books
+// GET all books from database
 app.get('/api/books', async (req, res) => {
   try {
     console.log('Fetching books from Supabase...');
@@ -49,6 +51,7 @@ app.get('/api/books', async (req, res) => {
       console.error('Supabase error:', error);
       return res.status(500).json({ error: error.message });
     }
+    
     console.log(`Found ${data.length} books`);
     return res.json(data);
   } catch (err) {
@@ -57,10 +60,10 @@ app.get('/api/books', async (req, res) => {
   }
 });
 
-// POST a new book
+// POST - add new book to database
 app.post('/api/books', async (req, res) => {
   try {
-    const { title, author, cover_url } = req.body;
+    const { title, author, cover_url, status } = req.body;
     console.log('Adding book:', title);
 
     if (!title) {
@@ -73,7 +76,7 @@ app.post('/api/books', async (req, res) => {
         title,
         author: author || 'Unknown',
         cover_url: cover_url || '',
-        status: 'Want to Read'
+        status: status || 'Want to Read'
       }])
       .select()
       .single();
@@ -91,15 +94,16 @@ app.post('/api/books', async (req, res) => {
   }
 });
 
-// Start server with clear logging
+// Start server
 const port = process.env.PORT || 3001;
 app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-    console.log(`Open your browser and go to: http://localhost:${port}`);
-    console.log(`API test: http://localhost:${port}/api/test`);
+  console.log(`✅ Server is running on port ${port}`);
+  console.log(`🌐 Open your browser and go to: http://localhost:${port}`);
+  console.log(`📚 API test: http://localhost:${port}/api/test`);
+  console.log(`📖 Books API: http://localhost:${port}/api/books`);
 });
 
 // Handle errors
 app.on('error', (error) => {
-    console.error('Server error:', error);
+  console.error('❌ Server error:', error);
 });
