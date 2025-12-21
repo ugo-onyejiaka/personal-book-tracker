@@ -14,7 +14,8 @@ This project was created as the final project for INST 377: Dynamic Web Applicat
 Mobile browsers may work for basic functionality, but the application is primarily optimized for desktop use.
 
 ## Link to Deployed Application
-[Add your Vercel URL here after deployment]
+https://personal-book-tracker.vercel.app
+
 
 ---
 
