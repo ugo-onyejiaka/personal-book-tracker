@@ -23,7 +23,7 @@ This application is deployed using Vercel. The production build is connected dir
 
 Environment variables such as the Supabase URL and API key are configured in the Vercel dashboard to ensure secure database access.
 
-The live application can be accessed here:https://YOUR-VERCEL-LINK.vercel.app
+The live application can be accessed here:(https://personal-book-tracker-rer1s7b8w-ugos-projects-2fcd7b17.vercel.app/)
 
 
 ---
