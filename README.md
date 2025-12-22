@@ -1,4 +1,8 @@
 # INST 377 Book Tracker
+## Contributors
+
+- Ugo Onyejiaka – Backend development, API routes, Supabase integration
+- Uche Onyejiaka – Deployment (Vercel), documentation, project setup
 
 ## Project Description
 A web application for tracking books you want to read, are currently reading, or have finished reading.
@@ -13,8 +17,13 @@ This project was created as the final project for INST 377: Dynamic Web Applicat
 - Edge (latest)
 Mobile browsers may work for basic functionality, but the application is primarily optimized for desktop use.
 
-## Link to Deployed Application
-https://personal-book-tracker.vercel.app
+## Deployment
+
+This application is deployed using Vercel. The production build is connected directly to the GitHub repository, so any changes pushed to the main branch automatically trigger a redeploy.
+
+Environment variables such as the Supabase URL and API key are configured in the Vercel dashboard to ensure secure database access.
+
+The live application can be accessed here:https://YOUR-VERCEL-LINK.vercel.app
 
 
 ---
